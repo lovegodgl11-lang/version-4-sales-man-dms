@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project</title><meta name="title" content="Untitled Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="stylesheet" href="./style.css"><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+<script>window.livecodes = window.livecodes || {};</script><title>Update sales man version 4</title><meta name="title" content="Update sales man version 4"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__"></style><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script>
+
+
+    <script>window.livecodes = window.livecodes || {};</script>
+    <title>Sales man </title>
+    <meta name="title" content="Sales man ">
+    <meta name="description" content="Dms final ">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style id="__livecodes_styles__"></style>
+    <script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script>
+    
+
+
+<script>window.livecodes = window.livecodes || {};</script>
+<title>Untitled Project</title>
+<meta name="title" content="Untitled Project">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="./style.css">
+<script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salesman Panel - Dump Money Solution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+<style>
+    :root {
+        --primary-color: #3b82f6; --primary-hover: #2563eb; --secondary-color: #eff6ff;
+        --text-color: #111827; --text-light: #6b7280; --border-color: #d1d5db;
+        --background-color: #f9fafb; --card-background: #ffffff; --danger-color: #ef4444;
+        --success-color: #22c55e; --warning-color: #f59e0b; --font-family: 'Inter', sans-serif;
+        --border-radius: 0.5rem; --box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+        font-family: var(--font-family); background-color: var(--background-color); color: var(--text-color);
+        display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 2rem 1rem;
+    }
+    #root { width: 100%; max-width: 800px; }
+    .container { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+    .page { display: none; width: 100%; }
+    .page.active { display: block; }
+    .auth-card {
+        background-color: var(--card-background); border-radius: var(--border-radius); box-shadow: var(--box-shadow);
+        padding: 2.5rem; width: 100%; max-width: 450px; border: 1px solid var(--border-color); margin: 0 auto;
+    }
+    .auth-card h1 { font-size: 1.75rem; font-weight: 700; text-align: center; margin-bottom: 0.5rem; }
+    .auth-card p { text-align: center; color: var(--text-light); margin-bottom: 2rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-weight: 500; margin-bottom: 0.5rem; font-size: 0.875rem; }
+    .form-group input, .form-group select {
+        width: 100%; padding: 0.75rem 1rem; border-radius: var(--border-radius); border: 1px solid var(--border-color);
+        font-size: 1rem; font-family: var(--font-family); transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+    .btn {
+        width: 100%; padding: 0.875rem 1rem; border: none; border-radius: var(--border-radius); font-size: 1rem;
+        font-weight: 600; cursor: pointer; transition: background-color 0.2s; display: flex; justify-content: center; align-items: center; gap: 0.5rem;
+    }
+    .btn:disabled { background-color: #9ca3af; cursor: not-allowed; }
+    .btn-primary { background-color: var(--primary-color); color: white; }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+    .btn-secondary { background-color: #f3f4f6; color: var(--text-color); border: 1px solid var(--border-color); }
+    .btn-secondary:hover { background-color: #e5e7eb; }
+    .btn-success { background-color: var(--success-color); color: white; }
+
+    .dashboard-container { width: 100%; }
+    .dashboard-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem; }
+    .dashboard-header h1 { font-size: 2.25rem; }
+    .btn-logout { padding: 0.5rem 1rem; background-color: #f3f4f6; color: var(--text-color); width: auto; border: 1px solid var(--border-color); }
+    .main-card {
+        background-color: var(--card-background); border-radius: var(--border-radius); box-shadow: var(--box-shadow);
+        padding: 2rem; width: 100%; border: 1px solid var(--border-color);
+    }
+    #transaction-details { display: none; margin-top: 2rem; }
+    .error-message { color: var(--danger-color); text-align: center; margin-bottom: 1rem; display: none; }
+    .link { color:var(--primary-color); cursor:pointer; font-weight:500; text-decoration: none; }
+    .link:hover { text-decoration: underline; }
+    .role-selection { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem; }
+    .role-card { padding: 2rem; border: 2px solid var(--border-color); border-radius: var(--border-radius); text-align: center; cursor: pointer; transition: all 0.2s; }
+    .role-card:hover { border-color: var(--primary-color); background-color: var(--secondary-color); }
+    .role-card.active { border-color: var(--primary-color); background-color: var(--secondary-color); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2); }
+    .role-card h3 { font-size: 1.25rem; margin-top: 1rem; }
+    .role-card .icon { font-size: 2.5rem; }
+    .mode-content { display: none; }
+    .mode-content.active { display: block; }
+    #customer-search-results .result-item { padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); margin-bottom: 0.5rem; cursor: pointer; }
+    #customer-search-results .result-item:hover { background-color: var(--secondary-color); }
+    #assist-header { background-color: var(--secondary-color); padding: 1rem; border-radius: var(--border-radius); margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; }
+    .cart-item { display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid #eee; }
+    #cart-summary { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid var(--text-color); }
+    .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(17, 24, 39, 0.6); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; }
+    .modal-overlay.active { display: flex; }
+    .modal-content { background-color: var(--card-background); border-radius: var(--border-radius); width: 100%; max-width: 500px; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-color); }
+    .modal-header h2 { font-size: 1.25rem; }
+    .btn-close { background: none; border: none; font-size: 2rem; cursor: pointer; color: var(--text-light); }
+
+    /* New Verification Styles */
+    .checklist-item { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem; border-bottom: 1px solid #eee; }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input { width: 1.25rem; height: 1.25rem; }
+    .checklist-item label { font-size: 1rem; }
+
+    .auto-verify-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    #auto-verify-item-list { border-right: 1px solid var(--border-color); padding-right: 2rem; }
+    .verify-item { display: flex; justify-content: space-between; padding: 0.5rem; border-radius: 0.25rem; }
+    .verify-item.verified { background-color: var(--success-color); color: white; font-weight: bold; }
+    #verify-qr-reader { width: 100%; border-radius: var(--border-radius); overflow: hidden; }
+    #verify-feedback { margin-top: 1rem; text-align: center; font-weight: bold; min-height: 24px; }
+    .toast { padding: 0.75rem 1rem; border-radius: var(--border-radius); color: white; }
+    .toast-success { background-color: var(--success-color); }
+    .toast-warning { background-color: var(--warning-color); }
+    .toast-error { background-color: var(--danger-color); }
+
+    @media (max-width: 768px) {
+        body { padding: 1rem; }
+        .dashboard-header { flex-direction: column; align-items: flex-start; }
+        .auth-card, .main-card { padding: 1.5rem; }
+        .dashboard-header h1 { font-size: 1.75rem; }
+        .role-selection { grid-template-columns: 1fr; }
+        .auto-verify-layout { grid-template-columns: 1fr; }
+        #auto-verify-item-list { border-right: none; border-bottom: 1px solid var(--border-color); padding-right: 0; padding-bottom: 1.5rem; margin-bottom: 1.5rem;}
+    }
+</style>
+
+<div id="root">
+    <div class="container">
+        <div id="loading-page" class="page active"><p>Loading...</p></div>
+        <!-- Auth Page -->
+        <div id="auth-page" class="page">
+            <div class="auth-card">
+                <h1 id="auth-title">Salesman Login</h1>
+                <p id="auth-subtitle">Please sign in to continue.</p>
+                <form id="auth-form">
+                    <p id="auth-error" class="error-message"></p>
+                    <div class="form-group"><label for="auth-mobile">Mobile Number</label><input type="tel" id="auth-mobile" name="mobile" required=""></div>
+                    <button type="submit" id="auth-button" class="btn btn-primary" style="margin-top: 1rem;">Sign In</button>
+                </form>
+                <p style="text-align: center; margin-top: 1.5rem;">
+                    <span id="auth-toggle-text">Don't have an account? </span>
+                    <span class="link" id="auth-toggle-link">Sign Up</span>
+                </p>
+                <p style="text-align: center; margin-top: 1rem;"><a href="https://lovegodgl11-lang.github.io/startup-page-dms/" class="link" target="_top">Back to Home</a></p>
+            </div>
+        </div>
+        
+        <!-- Salesman Dashboard Page -->
+        <div id="salesman-dashboard-page" class="page">
+            <div class="dashboard-container">
+                <div class="dashboard-header">
+                    <h1 id="salesman-welcome-header">Salesman Panel <a href="https://lovegodgl11-lang.github.io/startup-page-dms/" class="link" style="font-size: 0.9rem; font-weight: 500;" target="_top">(home)</a></h1>
+                    <button id="salesman-logout-button" class="btn btn-logout">Logout</button>
+                </div>
+                
+                <div class="role-selection">
+                    <div class="role-card active" id="role-verify"> <div class="icon">✅</div> <h3>Verify Order</h3> </div>
+                    <div class="role-card" id="role-assist"> <div class="icon">🧑‍🤝‍🧑</div> <h3>Assist Customer</h3> </div>
+                </div>
+
+                <div class="main-card">
+                    <div id="verify-mode" class="mode-content active">
+                        <div id="verify-initial-view">
+                            <h2>Verify Customer Order</h2>
+                            <p>Enter the customer's mobile number to fetch pending orders.</p>
+                            <form id="verify-mobile-form" style="max-width: 350px; margin: 1.5rem auto;">
+                                <div class="form-group">
+                                    <label for="customer-mobile-input" style="text-align: left;">Customer Mobile Number</label>
+                                    <input type="tel" id="customer-mobile-input" placeholder="e.g., 9876543210" required="">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Fetch Orders</button>
+                            </form>
+                        </div>
+                        <div id="customer-orders-list"></div>
+                        <div id="transaction-details"></div>
+                        <button id="reset-verify-button" class="btn" style="display: none; width: auto; padding: 0.5rem 1.5rem; margin: 2rem auto 0; background-color: var(--border-color);">Verify Another Order</button>
+                    </div>
+
+                    <div id="assist-mode" class="mode-content">
+                        <div id="customer-search-step">
+                            <h2>Assist a Customer</h2>
+                            <p>Search for a customer by email or mobile to start shopping.</p>
+                             <form id="customer-search-form" style="max-width: 400px; margin: 1.5rem auto;">
+                                <div class="form-group">
+                                    <input type="text" id="customer-search-input" placeholder="Enter customer email or mobile" required="">
+                                </div>
+                                <button type="submit" class="btn btn-primary">Search Customer</button>
+                            </form>
+                            <div id="customer-search-results"></div>
+                        </div>
+                        <div id="shopping-step" style="display:none;">
+                           <div id="assist-header"></div>
+                           <button id="scan-product-btn" class="btn btn-primary" style="margin-bottom: 1.5rem;">📷 Scan Product</button>
+                           <div id="cart-container">
+                               <h4>Customer Cart</h4>
+                               <div id="cart-items"></div>
+                               <div id="cart-summary"></div>
+                           </div>
+                           <button id="end-assist-session" class="btn btn-secondary" style="margin-top: 2rem;">End Session</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="scan-modal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Scan Product QR Code</h2>
+                    <button id="close-scan-modal" class="btn-close">×</button>
+                </div>
+                <div class="modal-body">
+                    <div id="qr-reader" style="width: 100%; border: 1px solid var(--border-color); border-radius: var(--border-radius);"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js';
+    import { getFirestore, doc, getDoc, updateDoc, collection, query, where, getDocs, runTransaction, serverTimestamp, addDoc } from 'https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js';
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyA2yF3_AdR-GFhkJudVQn5nMj2tjq7uRsA",
+      authDomain: "dump-money-cfd01.firebaseapp.com",
+      databaseURL: "https://dump-money-cfd01-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "dump-money-cfd01",
+      storageBucket: "dump-money-cfd01.appspot.com",
+      messagingSenderId: "589708288715",
+      appId: "1:589708288715:web:1031ab4eb2a767bf92314e",
+      measurementId: "G-8JPWPL06C0"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    let currentSalesman = null;
+    let selectedCustomer = null;
+    let customerCart = [];
+    let html5QrCode = null;
+    let isLogin = true;
+    let currentOrderForVerification = null;
+    let verificationItemsState = [];
+
+    const pages = document.querySelectorAll('.page');
+    const showPage = (pageId) => pages.forEach(p => p.classList.toggle('active', p.id === pageId));
+    
+    const setupUserSession = async (salesmanData) => {
+        const shopDoc = await getDoc(doc(db, 'shops', salesmanData.shopId));
+        const shopName = shopDoc.exists() ? shopDoc.data().shopName : 'Unknown Shop';
+
+        currentSalesman = { ...salesmanData, shopName };
+        document.getElementById('salesman-welcome-header').textContent = `Panel for ${currentSalesman.shopName}`;
+        showPage('salesman-dashboard-page');
+    };
+
+    const handleLogout = () => {
+        sessionStorage.removeItem('dms-salesman-id');
+        currentSalesman = null;
+        showPage('auth-page');
+    };
+
+    const checkAuth = async () => {
+        const salesmanId = sessionStorage.getItem('dms-salesman-id');
+        if (salesmanId) {
+            try {
+                const docRef = doc(db, 'salesmen', salesmanId);
+                const docSnap = await getDoc(docRef);
+                if (docSnap.exists()) {
+                    await setupUserSession({ id: docSnap.id, ...docSnap.data() });
+                } else {
+                    handleLogout();
+                }
+            } catch (error) {
+                console.error("Auth check failed:", error);
+                handleLogout();
+            }
+        } else {
+            showPage('auth-page');
+        }
+    };
+
+    document.getElementById('salesman-logout-button').addEventListener('click', handleLogout);
+
+    const toggleAuthMode = () => {
+        isLogin = !isLogin;
+        const form = document.getElementById('auth-form');
+        document.getElementById('auth-title').textContent = isLogin ? 'Salesman Login' : 'Salesman Signup';
+        document.getElementById('auth-subtitle').textContent = isLogin ? 'Please sign in to continue.' : 'Create your account to get started.';
+        document.getElementById('auth-button').textContent = isLogin ? 'Sign In' : 'Create Account';
+        document.getElementById('auth-toggle-text').textContent = isLogin ? "Don't have an account? " : "Already have an account? ";
+        document.getElementById('auth-toggle-link').textContent = isLogin ? 'Sign Up' : 'Sign In';
+        document.getElementById('auth-error').style.display = 'none';
+        form.reset();
+    };
+    
+    document.getElementById('auth-toggle-link').addEventListener('click', toggleAuthMode);
+
+    const authForm = document.getElementById('auth-form');
+    authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const { mobile } = e.target.elements;
+        const errorEl = document.getElementById('auth-error');
+        const submitBtn = document.getElementById('auth-button');
+        errorEl.style.display = 'none';
+        submitBtn.disabled = true;
+
+        try {
+            if (isLogin) {
+                const q = query(collection(db, 'salesmen'), where('mobile', '==', mobile.value.trim()));
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) throw new Error("Invalid mobile number.");
+                if (snapshot.size > 1) throw new Error("Multiple accounts found. Please contact support.");
+                
+                const salesmanDoc = snapshot.docs[0];
+                sessionStorage.setItem('dms-salesman-id', salesmanDoc.id);
+                await setupUserSession({ id: salesmanDoc.id, ...salesmanDoc.data() });
+            } else { // Signup
+                const mobileValue = mobile.value.trim();
+                const q = query(collection(db, 'salesmen'), where('mobile', '==', mobileValue));
+                const snapshot = await getDocs(q);
+                if (!snapshot.empty) throw new Error("A salesman with this mobile number already exists.");
+                
+                await addDoc(collection(db, 'salesmen'), {
+                    name: `Salesman ${mobileValue}`,
+                    mobile: mobileValue,
+                    email: `salesman${mobileValue}@dumpmoney.com`,
+                    shopId: '',
+                    createdAt: serverTimestamp()
+                });
+                alert("Account created successfully! Please log in.");
+                toggleAuthMode();
+            }
+        } catch (error) {
+            errorEl.textContent = error.message;
+            errorEl.style.display = 'block';
+        } finally {
+            submitBtn.disabled = false;
+        }
+    });
+
+    // --- Role Switching ---
+    const roleCards = document.querySelectorAll('.role-card');
+    const modeContents = document.querySelectorAll('.mode-content');
+    roleCards.forEach(card => {
+        card.addEventListener('click', () => {
+            roleCards.forEach(rc => rc.classList.remove('active'));
+            card.classList.add('active');
+            const targetMode = card.id === 'role-verify' ? 'verify-mode' : 'assist-mode';
+            modeContents.forEach(mc => mc.classList.toggle('active', mc.id === targetMode));
+        });
+    });
+
+    // --- VERIFY MODE ---
+    document.getElementById('verify-mobile-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const mobileNumber = document.getElementById('customer-mobile-input').value.trim();
+        if (!mobileNumber || !currentSalesman) return;
+
+        try {
+            // Fetch customer by mobile number
+            const customerQuery = query(collection(db, 'customers'), where('mobile', '==', mobileNumber));
+            const customerSnapshot = await getDocs(customerQuery);
+            
+            if (customerSnapshot.empty) {
+                alert("No customer found with this mobile number.");
+                return;
+            }
+            
+            const customerDoc = customerSnapshot.docs[0];
+            const customerId = customerDoc.id;
+            const customerData = customerDoc.data();
+            
+            // Fetch pending orders for this customer at this shop
+            const ordersQuery = query(
+                collection(db, 'orders'), 
+                where('customerId', '==', customerId),
+                where('shopId', '==', currentSalesman.shopId),
+                where('status', '!=', 'Completed')
+            );
+            
+            const ordersSnapshot = await getDocs(ordersQuery);
+            
+            if (ordersSnapshot.empty) {
+                alert("No pending orders found for this customer.");
+                return;
+            }
+            
+            // Display orders list
+            displayCustomerOrders(ordersSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })), customerData);
+        } catch (error) {
+            console.error("Error fetching orders:", error);
+            alert("Error fetching orders. Please try again.");
+        }
+    });
+
+    function displayCustomerOrders(orders, customerData) {
+        document.getElementById('verify-initial-view').style.display = 'none';
+        const ordersListContainer = document.getElementById('customer-orders-list');
+        ordersListContainer.style.display = 'block';
+        
+        ordersListContainer.innerHTML = `
+            <h3>Orders for ${customerData.name}</h3>
+            <p>Select an order to verify:</p>
+            ${orders.map(order => `
+                <div class="result-item" data-order-id="${order.id}" style="margin: 1rem 0; padding: 1rem; border: 1px solid var(--border-color); border-radius: var(--border-radius);">
+                    <div><strong>Order ID:</strong> ${order.id.substring(0, 8)}...</div>
+                    <div><strong>Total:</strong> ₹${order.total.toFixed(2)}</div>
+                    <div><strong>Status:</strong> ${order.status}</div>
+                    <button class="btn btn-primary" style="margin-top: 0.5rem;" onclick="startOrderVerification('${order.id}')">Verify Order</button>
+                </div>
+            `).join('')}
+        `;
+    }
+
+    function startOrderVerification(orderId) {
+        // Fetch order details and proceed with verification
+        const orderRef = doc(db, 'orders', orderId);
+        getDoc(orderRef).then(orderSnap => {
+            if (orderSnap.exists()) {
+                const orderData = orderSnap.data();
+                if (orderData.shopId !== currentSalesman.shopId) {
+                    alert("This order does not belong to your shop.");
+                    return;
+                }
+                if (orderData.status === 'Completed') {
+                    alert("This order has already been completed.");
+                    return;
+                }
+                displayVerificationChoices({ id: orderSnap.id, ...orderData });
+            } else {
+                alert("Order not found!");
+            }
+        });
+    }
+
+    function displayVerificationChoices(orderData) {
+        document.getElementById('verify-initial-view').style.display = 'none';
+        const detailsContainer = document.getElementById('transaction-details');
+        detailsContainer.style.display = 'block';
+        document.getElementById('reset-verify-button').style.display = 'flex';
+
+        currentOrderForVerification = orderData;
+        
+        detailsContainer.innerHTML = `
+            <h3>Order for ${orderData.customerName} (Total: ₹${orderData.total.toFixed(2)})</h3>
+            <p>Please choose a verification method:</p>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; justify-content: center;">
+                <button id="start-auto-verify" class="btn btn-primary" style="width: auto;">Automatic Verify (Scan)</button>
+                <button id="start-manual-verify" class="btn btn-secondary" style="width: auto;">Manual Verify (Checklist)</button>
+            </div>`;
+
+        document.getElementById('start-auto-verify').addEventListener('click', () => renderAutomaticVerifyUI(currentOrderForVerification));
+        document.getElementById('start-manual-verify').addEventListener('click', () => renderManualVerifyUI(currentOrderForVerification));
+    }
+
+    async function confirmHandover(orderId) {
+        const btn = document.querySelector('#complete-manual-verify, #complete-auto-verify');
+        if (btn) {
+            btn.disabled = true;
+            btn.textContent = 'Processing...';
+        }
+        await updateDoc(doc(db, 'orders', orderId), { status: 'Completed' });
+        alert('Order marked as completed!');
+        document.getElementById('reset-verify-button').click();
+    }
+    
+    function renderManualVerifyUI(order) {
+        const container = document.getElementById('transaction-details');
+        container.innerHTML = `
+            <h3>Manual Verification for Order #${order.id.substring(0,6)}</h3>
+            <p>Check off each item as you verify it in the customer's bag.</p>
+            <div id="manual-verify-checklist" style="margin-top: 1.5rem; max-height: 40vh; overflow-y: auto;">
+                ${order.items.map((item, index) => `
+                    <div class="checklist-item">
+                        <input type="checkbox" id="item-${index}" data-index="${index}">
+                        <label for="item-${index}">${item.name} (x${item.quantity})</label>
+                    </div>
+                `).join('')}
+            </div>
+            <button id="complete-manual-verify" class="btn btn-success" disabled style="margin-top: 1.5rem;">Confirm Handover</button>
+        `;
+
+        const completeBtn = document.getElementById('complete-manual-verify');
+        const checkboxes = container.querySelectorAll('input[type="checkbox"]');
+
+        container.querySelector('#manual-verify-checklist').addEventListener('change', () => {
+            const allChecked = Array.from(checkboxes).every(cb => cb.checked);
+            completeBtn.disabled = !allChecked;
+        });
+        completeBtn.addEventListener('click', () => confirmHandover(order.id));
+    }
+
+    function renderAutomaticVerifyUI(order) {
+        const container = document.getElementById('transaction-details');
+        verificationItemsState = order.items.map(item => ({...item, scannedQuantity: 0}));
+
+        container.innerHTML = `
+            <h3>Automatic Verification for Order #${order.id.substring(0,6)}</h3>
+            <div class="auto-verify-layout" style="margin-top: 1.5rem;">
+                <div id="auto-verify-item-list"></div>
+                <div>
+                    <div id="verify-qr-reader"></div>
+                    <div id="verify-feedback"></div>
+                </div>
+            </div>
+            <button id="complete-auto-verify" class="btn btn-success" disabled style="margin-top: 1.5rem;">Confirm Handover</button>
+        `;
+
+        renderVerificationList();
+        startVerificationScanner();
+        document.getElementById('complete-auto-verify').addEventListener('click', () => confirmHandover(order.id));
+    }
+
+    function renderVerificationList() {
+        const listEl = document.getElementById('auto-verify-item-list');
+        listEl.innerHTML = `
+            <h4>Order Items</h4>
+            ${verificationItemsState.map(item => `
+                <div class="verify-item ${item.scannedQuantity >= item.quantity ? 'verified' : ''}">
+                    <span>${item.name}</span>
+                    <span style="font-weight: bold;">${item.scannedQuantity} / ${item.quantity}</span>
+                </div>
+            `).join('')}
+        `;
+        const allVerified = verificationItemsState.every(item => item.scannedQuantity >= item.quantity);
+        document.getElementById('complete-auto-verify').disabled = !allVerified;
+    }
+
+    function startVerificationScanner() {
+        html5QrCode = new Html5Qrcode("verify-qr-reader");
+        const config = { fps: 10, qrbox: { width: 250, height: 250 } };
+        html5QrCode.start({ facingMode: "environment" }, config, onVerificationScanSuccess, (errorMessage) => {});
+    }
+
+    function onVerificationScanSuccess(decodedText) {
+        const feedbackEl = document.getElementById('verify-feedback');
+        const itemIndex = verificationItemsState.findIndex(item => item.id === decodedText);
+
+        if (itemIndex > -1) {
+            const item = verificationItemsState[itemIndex];
+            if (item.scannedQuantity < item.quantity) {
+                item.scannedQuantity++;
+                feedbackEl.innerHTML = `<p class="toast toast-success">✅ Verified: ${item.name}</p>`;
+                renderVerificationList();
+            } else {
+                feedbackEl.innerHTML = `<p class="toast toast-warning">⚠️ All units of ${item.name} already scanned.</p>`;
+            }
+        } else {
+            feedbackEl.innerHTML = `<p class="toast toast-error">❌ Item not in this order.</p>`;
+        }
+        setTimeout(() => { feedbackEl.innerHTML = ''; }, 2500);
+    }
+    
+    document.getElementById('reset-verify-button').addEventListener('click', () => {
+        if (html5QrCode && html5QrCode.isScanning) {
+            html5QrCode.stop().catch(err => console.error("Error stopping scanner:", err));
+        }
+        document.getElementById('verify-initial-view').style.display = 'block';
+        document.getElementById('customer-orders-list').style.display = 'none';
+        document.getElementById('transaction-details').style.display = 'none';
+        document.getElementById('transaction-details').innerHTML = '';
+        document.getElementById('reset-verify-button').style.display = 'none';
+        document.getElementById('verify-mobile-form').reset();
+        currentOrderForVerification = null;
+        verificationItemsState = [];
+    });
+
+    // --- ASSIST MODE ---
+    document.getElementById('customer-search-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const searchTerm = document.getElementById('customer-search-input').value.trim();
+        const resultsEl = document.getElementById('customer-search-results');
+        resultsEl.innerHTML = '<p>Searching...</p>';
+
+        const emailQuery = query(collection(db, 'customers'), where('email', '==', searchTerm));
+        const mobileQuery = query(collection(db, 'customers'), where('mobile', '==', searchTerm));
+
+        const [emailSnap, mobileSnap] = await Promise.all([getDocs(emailQuery), getDocs(mobileQuery)]);
+        const results = new Map();
+        emailSnap.forEach(doc => results.set(doc.id, { id: doc.id, ...doc.data() }));
+        mobileSnap.forEach(doc => results.set(doc.id, { id: doc.id, ...doc.data() }));
+
+        if (results.size === 0) {
+            resultsEl.innerHTML = '<p>No customer found.</p>';
+        } else {
+            resultsEl.innerHTML = Array.from(results.values()).map(cust => `
+                <div class="result-item" data-id="${cust.id}">
+                    <strong>${cust.name}</strong><br>
+                    <small>${cust.email}</small>
+                </div>
+            `).join('');
+        }
+    });
+
+    document.getElementById('customer-search-results').addEventListener('click', async e => {
+        const item = e.target.closest('.result-item');
+        if (item) {
+            const customerId = item.dataset.id;
+            const custDoc = await getDoc(doc(db, 'customers', customerId));
+            if (custDoc.exists()) {
+                selectedCustomer = { id: custDoc.id, ...custDoc.data() };
+                startAssistSession();
+            }
+        }
+    });
+    
+    const startAssistSession = () => {
+        document.getElementById('customer-search-step').style.display = 'none';
+        document.getElementById('shopping-step').style.display = 'block';
+        document.getElementById('assist-header').innerHTML = `
+            <div><strong>Assisting:</strong> ${selectedCustomer.name}</div>
+            <div><strong>Wallet:</strong> ₹${(selectedCustomer.wallet || 0).toFixed(2)}</div>
+        `;
+        updateCartUI();
+    };
+
+    const endAssistSession = () => {
+        selectedCustomer = null;
+        customerCart = [];
+        document.getElementById('shopping-step').style.display = 'none';
+        document.getElementById('customer-search-step').style.display = 'block';
+        document.getElementById('customer-search-form').reset();
+        document.getElementById('customer-search-results').innerHTML = '';
+    };
+    document.getElementById('end-assist-session').addEventListener('click', endAssistSession);
+    
+    const updateCartUI = () => {
+        const itemsEl = document.getElementById('cart-items');
+        const summaryEl = document.getElementById('cart-summary');
+        if (customerCart.length === 0) {
+            itemsEl.innerHTML = '<p style="color: var(--text-light); text-align:center; padding: 1rem 0;">Cart is empty. Scan a product to start.</p>';
+            summaryEl.innerHTML = '';
+            return;
+        }
+
+        itemsEl.innerHTML = customerCart.map(item => `
+            <div class="cart-item">
+                <span>${item.name} (x${item.quantity})</span>
+                <span>₹${(item.finalPrice * item.quantity).toFixed(2)}</span>
+            </div>
+        `).join('');
+
+        const total = customerCart.reduce((sum, item) => sum + (item.finalPrice * item.quantity), 0);
+        summaryEl.innerHTML = `
+            <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 1.2rem;">
+                <span>Total</span>
+                <span>₹${total.toFixed(2)}</span>
+            </div>
+            <button id="checkout-btn" class="btn btn-success" style="width: 100%; margin-top: 1rem;">Checkout for Customer</button>
+        `;
+    };
+
+    document.getElementById('cart-container').addEventListener('click', e => {
+        if (e.target.id === 'checkout-btn') {
+            handleCheckout();
+        }
+    });
+    
+    const handleScannedProduct = async (productId) => {
+        const stockRef = doc(db, 'stock', productId);
+        const stockSnap = await getDoc(stockRef);
+        if (!stockSnap.exists() || stockSnap.data().shopId !== currentSalesman.shopId) {
+            alert('Product not found or not available in this shop.');
+            return;
+        }
+        
+        const product = { id: stockSnap.id, ...stockSnap.data() };
+        const finalPrice = product.price - (product.discount || 0);
+
+        const existingItem = customerCart.find(item => item.id === product.id);
+        if (existingItem) {
+            if (existingItem.quantity < product.quantity) {
+                existingItem.quantity++;
+            } else { alert('Max stock reached for this item.'); }
+        } else {
+             if (product.quantity > 0) {
+                customerCart.push({ ...product, quantity: 1, finalPrice });
+            } else { alert('Item is out of stock.'); }
+        }
+        updateCartUI();
+    };
+
+    const handleCheckout = async () => {
+        const total = customerCart.reduce((sum, item) => sum + (item.finalPrice * item.quantity), 0);
+        if (total === 0) return alert('Cart is empty.');
+        
+        const checkoutBtn = document.getElementById('checkout-btn');
+        checkoutBtn.disabled = true;
+        checkoutBtn.textContent = 'Processing...';
+
+        try {
+            await runTransaction(db, async (transaction) => {
+                const customerRef = doc(db, 'customers', selectedCustomer.id);
+                const customerDoc = await transaction.get(customerRef);
+                const currentWallet = customerDoc.data().wallet;
+
+                if (currentWallet < total) throw new Error("Customer has insufficient funds.");
+
+                for (const item of customerCart) {
+                    const stockRef = doc(db, 'stock', item.id);
+                    const stockDoc = await transaction.get(stockRef);
+                    if (!stockDoc.exists() || stockDoc.data().quantity < item.quantity) {
+                        throw new Error(`Item "${item.name}" is out of stock.`);
+                    }
+                    const newQuantity = stockDoc.data().quantity - item.quantity;
+                    transaction.update(stockRef, { quantity: newQuantity });
+                }
+
+                transaction.update(customerRef, { wallet: currentWallet - total });
+                
+                const orderRef = doc(collection(db, 'orders'));
+                transaction.set(orderRef, {
+                    customerId: selectedCustomer.id,
+                    customerName: selectedCustomer.name,
+                    items: customerCart.map(i => ({ id: i.id, name: i.name, price: i.finalPrice, quantity: i.quantity })),
+                    total,
+                    shopId: currentSalesman.shopId,
+                    status: 'Paid',
+                    createdAt: serverTimestamp(),
+                    assistedBy: currentSalesman.id,
+                    salesmanName: currentSalesman.name
+                });
+            });
+            alert('Checkout successful!');
+            endAssistSession();
+        } catch (error) {
+            alert(`Checkout failed: ${error.message}`);
+        } finally {
+            updateCartUI();
+        }
+    };
+
+    // --- QR SCANNER (for Assist Mode) ---
+    const scanModal = document.getElementById('scan-modal');
+    const onAssistScanSuccess = (decodedText, decodedResult) => {
+        if (html5QrCode && html5QrCode.isScanning) {
+            html5QrCode.stop().then(ignore => {
+                scanModal.classList.remove('active');
+                handleScannedProduct(decodedText);
+            }).catch(err => console.error("Failed to stop scanner", err));
+        }
+    };
+    
+    document.getElementById('scan-product-btn').addEventListener('click', () => {
+        html5QrCode = new Html5Qrcode("qr-reader");
+        scanModal.classList.add('active');
+        const config = { fps: 10, qrbox: { width: 250, height: 250 } };
+        html5QrCode.start({ facingMode: "environment" }, config, onAssistScanSuccess, (errorMessage) => {});
+    });
+
+    document.getElementById('close-scan-modal').addEventListener('click', () => {
+        if (html5QrCode && html5QrCode.isScanning) {
+            html5QrCode.stop().catch(err => {});
+        }
+        scanModal.classList.remove('active');
+    });
+
+    checkAuth();
+</script>
+
+<script src="./script.js"></script><script></script>
+
+
+<script></script><script src="./script.js"></script></body></html>
